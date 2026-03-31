@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Project</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white font-sans">
+
+<!-- Header -->
+<header class="text-center py-6">
+  <h1 class="text-2xl md:text-4xl font-bold">The Project</h1>
+  <p class="text-gray-400 text-sm mt-1">Academic Reference Hub</p>
+</header>
+
+<!-- Links Section -->
+<section class="grid grid-cols-1 sm:grid-cols-2 gap-5 px-4 pb-10">
+
+  <div onclick="openInside('https://dergipark.org.tr/en/pub/emujpharmsci/article/920634')"
+       class="bg-gray-800 p-5 rounded-xl cursor-pointer hover:bg-gray-700 transition">
+    <h2 class="text-lg font-semibold">📄 DergiPark Article</h2>
+    <p class="text-gray-400 text-xs mt-1">Tap to open</p>
+  </div>
+
+  <div onclick="openInside('https://www.rxreasoner.com/drugs/tebokan')"
+       class="bg-gray-800 p-5 rounded-xl cursor-pointer hover:bg-gray-700 transition">
+    <h2 class="text-lg font-semibold">💊 RxReasoner</h2>
+    <p class="text-gray-400 text-xs mt-1">Tap to open</p>
+  </div>
+
+  <div onclick="openInside('https://apps.who.int/iris/handle/10665/42052')"
+       class="bg-gray-800 p-5 rounded-xl cursor-pointer hover:bg-gray-700 transition">
+    <h2 class="text-lg font-semibold">🌍 WHO Document</h2>
+    <p class="text-gray-400 text-xs mt-1">Tap to open</p>
+  </div>
+
+  <div onclick="openInside('https://www.ema.europa.eu/en/medicines/herbal/ginkgo-folium')"
+       class="bg-gray-800 p-5 rounded-xl cursor-pointer hover:bg-gray-700 transition">
+    <h2 class="text-lg font-semibold">🌿 EMA Ginkgo</h2>
+    <p class="text-gray-400 text-xs mt-1">Tap to open</p>
+  </div>
+
+  <div onclick="openInside('https://www.nccih.nih.gov/health/ginkgo')"
+       class="bg-gray-800 p-5 rounded-xl cursor-pointer hover:bg-gray-700 transition">
+    <h2 class="text-lg font-semibold">🧠 NCCIH Ginkgo</h2>
+    <p class="text-gray-400 text-xs mt-1">Tap to open</p>
+  </div>
+
+  <div onclick="openInside('https://share.google/vIgOanp0ECSFwOrGi')"
+       class="bg-gray-800 p-5 rounded-xl cursor-pointer hover:bg-gray-700 transition">
+    <h2 class="text-lg font-semibold">📁 Google Share</h2>
+    <p class="text-gray-400 text-xs mt-1">Tap to open</p>
+  </div>
+
+</section>
+
+<!-- Viewer -->
+<div id="viewer" class="hidden fixed inset-0 bg-black z-50">
+  <iframe id="frame" class="w-full h-full"></iframe>
+</div>
+
+<!-- Footer -->
+<footer class="text-center text-gray-500 pb-4 text-xs">
+  © 2026 The Project
+</footer>
+
+<script>
+// فتح اللينك جوه الموقع
+function openInside(url) {
+  document.getElementById("viewer").classList.remove("hidden");
+  document.getElementById("frame").src = url;
+
+  // نخزن الحالة في الهيستوري علشان زرار الرجوع يشتغل
+  history.pushState({ page: "viewer" }, "", "");
+}
+
+// التعامل مع زرار الرجوع في الموبايل
+window.onpopstate = function () {
+  const viewer = document.getElementById("viewer");
+
+  if (!viewer.classList.contains("hidden")) {
+    viewer.classList.add("hidden");
+    document.getElementById("frame").src = "";
+  }
+};
+</script>
+
+</body>
+</html>
